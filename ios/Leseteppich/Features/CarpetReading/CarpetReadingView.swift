@@ -16,6 +16,10 @@ struct CarpetReadingView: View {
         !viewModel.engine.completedTileIDs.isEmpty
     }
 
+    private var isReadMode: Bool {
+        !viewModel.allowAudioHelp || viewModel.mode == .read
+    }
+
     var body: some View {
         let accent = Color(hex: viewModel.carpet.accentHex)
 
@@ -26,8 +30,11 @@ struct CarpetReadingView: View {
                         modePicker
                     }
                     focusCard(accent: accent)
-                    carpetGrid(accent: accent)
-                    repetitionsFooter(accent: accent)
+                    // Im Vorlesemodus lenkt die Übersicht ab; die Bewertung zeigt die Abschluss-Übersicht.
+                    if !isReadMode {
+                        carpetGrid(accent: accent)
+                        repetitionsFooter(accent: accent)
+                    }
                 }
                 .padding()
             }
@@ -174,7 +181,7 @@ struct CarpetReadingView: View {
                             .buttonStyle(PressableButtonStyle())
                         }
 
-                        if !viewModel.allowAudioHelp || viewModel.mode == .read {
+                        if isReadMode {
                             MicToggleButton(
                                 isActive: viewModel.isMicrophoneFlowActive,
                                 accent: accent,
@@ -184,8 +191,7 @@ struct CarpetReadingView: View {
                     }
                 }
 
-                if (!viewModel.allowAudioHelp || viewModel.mode == .read)
-                    && viewModel.showsRescueConfirm {
+                if isReadMode && viewModel.showsRescueConfirm {
                     Button {
                         viewModel.confirmCurrentTileManually()
                     } label: {
