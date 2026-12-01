@@ -32,6 +32,8 @@ def validate_carpets() -> None:
                 f"Tile {tid}: syllables '{joined}' != display '{tile['display']}'"
             )
             assert tile["spokenText"].strip(), f"Tile {tid}: spokenText must not be empty"
+            # Leseteppiche enthalten nur Silben und Wörter, keine einzelnen Buchstaben.
+            assert len(tile["display"]) > 1, f"Tile {tid}: single letters are not allowed"
     print(f"OK: {len(carpets)} Leseteppiche, {len(seen_tile_ids)} tiles validated.")
 
 
